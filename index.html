@@ -1,0 +1,595 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Countdown 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#160c35,#54236e,#a23e85);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(#ffb9e9 1px,transparent 1px);
+    background-size: 70px 70px,110px 110px;
+    animation: move 30s linear infinite;
+    opacity: .4;
+}
+
+@keyframes move {
+    from {background-position:0 0;}
+    to {background-position:300px 300px;}
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    padding: 35px 25px;
+    text-align: center;
+    border: 1px solid #ffffff35;
+    border-radius: 28px;
+    background: #ffffff13;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 50px #ff71d530;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #ffc8ef;
+}
+
+.subtitle {
+    color: #f3d8f0;
+    margin-bottom: 25px;
+}
+
+.cake {
+    font-size: 75px;
+    margin: 15px 0 25px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% {transform:translateY(-12px);}
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    margin: 9px 0;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    background: #ffffffed;
+    color: #54236e;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#ff75c8,#b47aff);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 25px #ff75c880;
+}
+
+#result {
+    display: none;
+    margin-top: 30px;
+}
+
+#hello {
+    font-size: 25px;
+    color: #ffd0ef;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+#birthdayDate {
+    color: #f6d7ff;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 10px;
+}
+
+.time-box {
+    padding: 18px 5px;
+    background: #ffffff1b;
+    border: 1px solid #ffffff30;
+    border-radius: 15px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffc1eb;
+}
+
+.time-box small {
+    font-size: 12px;
+    color: #eee0ff;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    padding: 25px 15px;
+    border-radius: 18px;
+    background: #ffffff1b;
+    border: 1px solid #ffffff45;
+    color: #ffdbef;
+    font-size: 21px;
+    line-height: 1.7;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#message .big {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ffd0ef;
+}
+
+.share {
+    background: linear-gradient(90deg,#806aff,#e276c6);
+}
+
+#notice {
+    color: #ffd0ef;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #e9d2ed;
+}
+
+.confetti {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:450px) {
+    h1 {font-size:28px;}
+    .container {padding:25px 15px;}
+    .time-box {padding:14px 2px;}
+    .time-box span {font-size:25px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+    <h1>🎂 Birthday Countdown</h1>
+    <p class="subtitle">Một ngày đặc biệt đang chờ bạn!</p>
+
+    <div class="cake" id="cake">🎂</div>
+
+    <div id="form">
+
+        <input type="text" id="name"
+        placeholder="Tên của bạn là gì?">
+
+        <input type="date" id="date">
+
+        <button onclick="startCountdown()">
+            ✨ Bắt đầu đếm ngược
+        </button>
+
+    </div>
+
+    <div id="result">
+
+        <div id="hello"></div>
+
+        <div id="birthdayDate"></div>
+
+        <div class="countdown" id="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>NGÀY</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>GIỜ</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>PHÚT</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>GIÂY</small>
+            </div>
+
+        </div>
+
+        <div id="message"></div>
+
+        <button class="share" onclick="shareBirthday()">
+            🔗 Chia sẻ sinh nhật
+        </button>
+
+        <button onclick="resetPage()">
+            ↩ Nhập ngày sinh khác
+        </button>
+
+    </div>
+
+    <div id="notice"></div>
+
+    <footer>
+        Made with ❤️ | Birthday Countdown
+    </footer>
+
+</div>
+
+<script>
+
+let timer = null;
+let birthdayName = "";
+let birthdayMonth = 0;
+let birthdayDay = 0;
+let celebrationStarted = false;
+
+// Tính ngày sinh nhật tiếp theo
+function getNextBirthday(month, day) {
+
+    const now = new Date();
+    let year = now.getFullYear();
+
+    while (true) {
+
+        const date = new Date(year, month, day);
+
+        if (
+            date.getFullYear() === year &&
+            date.getMonth() === month &&
+            date.getDate() === day
+        ) {
+
+            if (date > now) return date;
+
+        }
+
+        year++;
+    }
+}
+
+// Bắt đầu đếm ngược
+function startCountdown() {
+
+    const name = document.getElementById("name").value.trim();
+    const dateValue = document.getElementById("date").value;
+
+    if (!name || !dateValue) {
+
+        document.getElementById("notice").innerText =
+        "Vui lòng nhập tên và ngày sinh nhật nhé!";
+
+        return;
+    }
+
+    const parts = dateValue.split("-").map(Number);
+
+    const year = parts[0];
+    const month = parts[1] - 1;
+    const day = parts[2];
+
+    const check = new Date(year, month, day);
+
+    if (
+        check.getFullYear() !== year ||
+        check.getMonth() !== month ||
+        check.getDate() !== day
+    ) {
+
+        document.getElementById("notice").innerText =
+        "Ngày sinh không hợp lệ!";
+
+        return;
+    }
+
+    birthdayName = name;
+    birthdayMonth = month;
+    birthdayDay = day;
+
+    celebrationStarted = false;
+
+    document.getElementById("form").style.display = "none";
+    document.getElementById("result").style.display = "block";
+    document.getElementById("notice").innerText = "";
+
+    updateCountdown();
+
+    if (!celebrationStarted) {
+        timer = setInterval(updateCountdown, 1000);
+    }
+}
+
+// Cập nhật đồng hồ
+function updateCountdown() {
+
+    const now = new Date();
+
+    const target = getNextBirthday(
+        birthdayMonth,
+        birthdayDay
+    );
+
+    const diff = target - now;
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor(diff / 3600000) % 24;
+    const minutes = Math.floor(diff / 60000) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+
+    document.getElementById("days").innerText = days;
+    document.getElementById("hours").innerText = hours;
+    document.getElementById("minutes").innerText = minutes;
+    document.getElementById("seconds").innerText = seconds;
+
+    document.getElementById("birthdayDate").innerText =
+    "Ngày sinh nhật tiếp theo: " +
+    target.toLocaleDateString("vi-VN");
+
+    // Nếu đã đến sinh nhật
+    if (target.toDateString() === now.toDateString()) {
+
+        celebrate();
+
+    }
+
+}
+
+// Hiệu ứng chúc mừng
+function celebrate() {
+
+    if (celebrationStarted) return;
+
+    celebrationStarted = true;
+
+    clearInterval(timer);
+
+    document.getElementById("cake").innerText = "🎉🎂🎉";
+
+    document.getElementById("hello").innerText =
+    "🎊 CHÚC MỪNG SINH NHẬT " +
+    birthdayName.toUpperCase() + "! 🎊";
+
+    document.getElementById("birthdayDate").innerText =
+    "Hôm nay là ngày đặc biệt của bạn!";
+
+    document.getElementById("countdown").style.display = "none";
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("message").innerHTML =
+    `<div class="big">🎂 HAPPY BIRTHDAY 🎂</div>
+    <br>
+    Chúc <b>${escapeHTML(birthdayName)}</b> có một ngày sinh nhật thật vui vẻ!
+    <br><br>
+    💖 Luôn hạnh phúc, mạnh khỏe và gặp nhiều may mắn!
+    <br><br>
+    🎁 Chúc mọi điều tốt đẹp nhất sẽ đến với bạn!`;
+
+    // Pháo hoa và bóng bay
+    for (let i = 0; i < 60; i++) {
+
+        setTimeout(createConfetti, i * 100);
+
+    }
+
+}
+
+// Tránh chèn HTML từ tên người dùng
+function escapeHTML(text) {
+
+    return text.replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+
+}
+
+// Tạo hiệu ứng rơi
+function createConfetti() {
+
+    const item = document.createElement("div");
+
+    const icons = ["🎉","🎊","💖","✨","🎈","🌸"];
+
+    item.className = "confetti";
+
+    item.innerText =
+    icons[Math.floor(Math.random() * icons.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.animationDuration =
+    (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 7000);
+
+}
+
+// Chia sẻ sinh nhật
+async function shareBirthday() {
+
+    const url = new URL(window.location.href);
+
+    url.search = "";
+
+    url.searchParams.set("name", birthdayName);
+    url.searchParams.set("month", birthdayMonth + 1);
+    url.searchParams.set("day", birthdayDay);
+
+    try {
+
+        if (navigator.share) {
+
+            await navigator.share({
+                title: "Birthday Countdown 🎂",
+                text: "Cùng đếm ngược đến sinh nhật của " + birthdayName,
+                url: url.href
+            });
+
+        } else {
+
+            await navigator.clipboard.writeText(url.href);
+
+            document.getElementById("notice").innerText =
+            "🎉 Đã sao chép link chia sẻ!";
+
+        }
+
+    } catch (e) {
+
+        document.getElementById("notice").innerText =
+        "Không thể chia sẻ tự động. Hãy thử lại nhé!";
+
+    }
+
+}
+
+// Nhập ngày sinh khác
+function resetPage() {
+
+    clearInterval(timer);
+
+    celebrationStarted = false;
+
+    document.getElementById("form").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    document.getElementById("name").value = "";
+    document.getElementById("date").value = "";
+
+    document.getElementById("cake").innerText = "🎂";
+
+    document.getElementById("notice").innerText = "";
+
+}
+
+// Tự nhận dữ liệu từ link chia sẻ
+window.onload = function() {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+    const month = Number(params.get("month"));
+    const day = Number(params.get("day"));
+
+    if (
+        name &&
+        month >= 1 && month <= 12 &&
+        day >= 1 && day <= 31
+    ) {
+
+        const year = new Date().getFullYear();
+
+        const check = new Date(year, month - 1, day);
+
+        if (
+            check.getMonth() === month - 1 &&
+            check.getDate() === day
+        ) {
+
+            document.getElementById("name").value = name;
+
+            document.getElementById("date").value =
+            year + "-" +
+            String(month).padStart(2, "0") + "-" +
+            String(day).padStart(2, "0");
+
+            startCountdown();
+
+        }
+
+    }
+
+};
+
+</script>
+
+</body>
+</html>
